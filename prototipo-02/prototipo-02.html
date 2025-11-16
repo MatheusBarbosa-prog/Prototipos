@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Solicitações</title>
+    <link rel="stylesheet" href="styles_uc002.css"> </head>
+<body>
+    <div class="container">
+        <h1>Gerenciar Solicitações Pendentes 📅</h1>
+
+        <div class="solicitation-list">
+
+            <h2>Solicitações de Empréstimo</h2>
+            <div class="card pending-loan" onclick="showDetail('loan-001')">
+                <span class="type-tag">Empréstimo</span>
+                <p><strong>Equipamento:</strong> Projetor Multimídia X15</p>
+                <p><strong>Solicitante:</strong> Ana Souza</p>
+                <p><strong>Status:</strong> Pendente</p>
+                <button>Analisar 🔍</button>
+            </div>
+
+            <div class="card pending-loan" onclick="showDetail('loan-002')">
+                <span class="type-tag">Empréstimo</span>
+                <p><strong>Equipamento:</strong> Câmera Canon T8i</p>
+                <p><strong>Solicitante:</strong> Bruno Lima</p>
+                <p><strong>Status:</strong> Pendente</p>
+                <button>Analisar 🔍</button>
+            </div>
+            
+            <hr>
+
+            <h2>Solicitações de Prorrogação</h2>
+            <div class="card pending-extension extension-late" onclick="showDetail('ext-003')">
+                <span class="type-tag late">Prorrogação (Atraso)</span> <p><strong>Equipamento:</strong> Notebook Dell i7</p>
+                <p><strong>Solicitante:</strong> Carla Mello</p>
+                <p><strong>Status:</strong> Pendente</p>
+                <p class="alert-message">⚠️ **Alerta:** Pedido de prorrogação após o prazo de devolução.</p> <button>Analisar 🔍</button>
+            </div>
+
+        </div>
+        
+        <hr>
+        
+        <div id="detail-view" style="display: none;">
+            </div>
+
+    </div>
+
+    <script>
+        function showDetail(id) {
+            const detailView = document.getElementById('detail-view');
+            detailView.style.display = 'block';
+
+            let content = `
+                <h2>Análise de Solicitação #${id}</h2>
+                <div class="detail-info">
+                    <p><strong>Tipo:</strong> Empréstimo</p>
+                    <p><strong>Solicitante:</strong> Ana Souza</p>
+                    <p><strong>Equipamento:</strong> Projetor Multimídia X15</p>
+                    <p><strong>Período Solicitado:</strong> 2025-12-01 a 2025-12-05</p> <p><strong>Finalidade:</strong> Aula prática de Engenharia de Software.</p>
+                </div>
+
+                <h3>Decisão do Gestor</h3>
+                <form id="decisionForm">
+                    <div class="form-group">
+                        <label for="justification">Justificativa (Obrigatório se Negar):</label>
+                        <textarea id="justification" name="justification" rows="3" placeholder="Insira a justificativa se optar por negar."></textarea>
+                    </div>
+                    
+                    <div id="error-message" class="error-message"></div>
+
+                    <div class="decision-buttons">
+                        <button type="button" class="btn-approve" onclick="submitDecision('aprovado')">Aprovar ✅</button> <button type="button" class="btn-deny" onclick="submitDecision('negado')">Negar ❌</button> </div>
+                </form>
+            `;
+
+            if (id === 'ext-003') {
+                content = content.replace('<h2>Análise de Solicitação #ext-003</h2>', `
+                    <h2>Análise de Solicitação #ext-003 - Prorrogação com Atraso</h2>
+                    <div class="detail-info late-alert">
+                        <p><strong>Tipo:</strong> Prorrogação</p>
+                        <p><strong>Solicitante:</strong> Carla Mello</p>
+                        <p><strong>Equipamento:</strong> Notebook Dell i7</p>
+                        <p><strong>Data de Devolução Atual:</strong> 2025-11-10</p>
+                        <p><strong>Novo Prazo Solicitado:</strong> 2025-11-20</p>
+                        <p class="alert-message">🚨 **ATRASADO!** O empréstimo venceu em 2025-11-10.</p>
+                        <p><strong>Observação Sugerida:</strong> Empréstimo vencido.</p> </div>
+                    `);
+            }
+
+
+            detailView.innerHTML = content;
+            window.scrollTo(0, detailView.offsetTop);
+        }
+
+        function submitDecision(status) {
+            const justification = document.getElementById('justification').value;
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.style.display = 'none';
+
+            if (Math.random() < 0.2) {
+                errorDiv.innerText = "Não foi possível registrar a decisão. Tente novamente."; 
+                errorDiv.style.display = 'block';
+                return; 
+            }
+
+            if (status === 'aprovado') {
+                alert("Solicitação APROVADA. O status foi atualizado e o solicitante será notificado.");
+            } else { 
+                alert("Solicitação NEGADA. Justificativa registrada e o solicitante será notificado.");
+            }
+            
+            document.getElementById('detail-view').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

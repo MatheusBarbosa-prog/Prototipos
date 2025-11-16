@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Usuário</title>
+    <link rel="stylesheet" href="styles_uc006.css"> </head>
+<body>
+    <div class="container">
+        <h1>Cadastrar Novo Usuário 🧑‍💻</h1>
+        <p>Preencha os dados do novo usuário e defina o perfil de acesso.</p>
+        
+        <form id="registerForm">
+            <div id="success-message" class="success-message" style="display:none;"></div>
+            <div id="error-message" class="error-message" style="display:none;"></div>
+            
+            <div class="form-group">
+                <label for="name">Nome Completo: <span class="required">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Nome e Sobrenome" required>
+            </div>
+
+            <div class="form-group half-width">
+                <label for="email">E-mail Institucional: <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="usuario@instituicao.com" required>
+                <div class="field-error" id="email-error"></div>
+            </div>
+
+            <div class="form-group half-width">
+                <label for="cpf">CPF: <span class="required">*</span></label>
+                <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+                <div class="field-error" id="cpf-error"></div>
+            </div>
+
+            <div class="form-group half-width">
+                <label for="role">Função/Perfil: <span class="required">*</span></label>
+                <select id="role" name="role" required>
+                    <option value="">Selecione o Perfil</option>
+                    <option value="Solicitante">Solicitante</option>
+                    <option value="Gestor">Gestor</option>
+                    <option value="Administrador">Administrador</option>
+                </select>
+                <div class="field-error" id="role-error"></div>
+            </div>
+            
+            <div class="form-group half-width">
+                <label for="password">Senha Inicial: <span class="required">*</span></label>
+                <input type="password" id="password" name="password" placeholder="Senha temporária" required>
+            </div>
+
+
+            <button type="submit" class="submit-button">Confirmar Cadastro</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const cpf = document.getElementById('cpf').value.trim();
+            const role = document.getElementById('role').value;
+            const successDiv = document.getElementById('success-message');
+            const errorDiv = document.getElementById('error-message');
+
+            successDiv.style.display = 'none';
+            errorDiv.style.display = 'none';
+            document.querySelectorAll('.field-error').forEach(el => el.textContent = '');
+            document.querySelectorAll('input, select').forEach(el => el.classList.remove('input-error'));
+
+            if (!this.checkValidity()) {
+                errorDiv.innerText = "Preencha todos os campos obrigatórios."; // 
+                errorDiv.style.display = 'block';
+                return; 
+            }
+            
+            if (role === 'Invalida') {
+                errorDiv.innerText = "Função selecionada inválida."; // 
+                errorDiv.style.display = 'block';
+                document.getElementById('role').classList.add('input-error');
+                return;
+            }
+
+            if (cpf === '111.111.111-11' || email === 'jaexiste@instituicao.com') {
+                errorDiv.innerText = "Usuário já cadastrado no sistema."; // 
+                errorDiv.style.display = 'block';
+                document.getElementById('email').classList.add('input-error');
+                document.getElementById('cpf').classList.add('input-error');
+                return;
+            }
+
+            successDiv.innerHTML = "✅ Usuário cadastrado com sucesso. <br> O usuário receberá um e-mail com as credenciais."; // 
+            successDiv.style.display = 'block';
+
+            this.reset();
+        });
+    </script>
+</body>
+</html>

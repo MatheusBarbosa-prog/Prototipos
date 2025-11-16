@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Devolução</title>
+    <link rel="stylesheet" href="styles_uc003.css"> </head>
+<body>
+    <div class="container">
+        <h1>Registrar Devolução de Equipamentos 🔄</h1>
+
+        <h2>Equipamentos Atualmente Emprestados</h2>
+
+        <div class="loan-list">
+
+            <div class="card active-loan" onclick="showDetail('loan-401', 'no-late')">
+                <span class="status-tag active">Emprestado</span>
+                <p><strong>Equipamento:</strong> Projetor Multimídia X15</p>
+                <p><strong>Solicitante:</strong> Ana Souza</p>
+                <p><strong>Devolução Prevista:</strong> 2025-11-20</p>
+                <button>Registrar Devolução ✅</button> </div>
+
+            <div class="card active-loan late-loan" onclick="showDetail('loan-402', 'late')">
+                <span class="status-tag late">Atrasado</span>
+                <p><strong>Equipamento:</strong> Notebook Dell i7</p>
+                <p><strong>Solicitante:</strong> Pedro Silva</p>
+                <p><strong>Devolução Prevista:</strong> 2025-11-01</p>
+                <button>Registrar Devolução 🚨</button>
+            </div>
+
+        </div>
+        
+        <hr>
+        
+        <div id="detail-view" style="display: none;">
+            </div>
+
+    </div>
+
+    <script>
+        function showDetail(id, lateStatus) {
+            const detailView = document.getElementById('detail-view');
+            
+            let statusBadge = (lateStatus === 'late') 
+                ? '<p class="late-alert">🚨 **ATENÇÃO:** Devolução Atrasada! A data prevista era 2025-11-01.</p>' 
+                : '<p class="on-time-message">Empréstimo dentro do prazo previsto.</p>';
+
+            let content = `
+                <h2>Confirmação de Devolução #${id}</h2>
+                <div class="detail-info">
+                    <p><strong>Equipamento:</strong> ${id === 'loan-402' ? 'Notebook Dell i7' : 'Projetor Multimídia X15'}</p>
+                    <p><strong>Solicitante:</strong> ${id === 'loan-402' ? 'Pedro Silva' : 'Ana Souza'}</p>
+                    <p><strong>Data Prevista:</strong> ${id === 'loan-402' ? '2025-11-01' : '2025-11-20'}</p>
+                    ${statusBadge}
+                </div>
+
+                <h3>Confirmação e Inspeção</h3>
+                <div class="form-group">
+                    <label for="observation">Adicionar Observação (Opcional - ex: Item Danificado):</label>
+                    <textarea id="observation" rows="3" placeholder="Registre aqui se o item foi devolvido com danos ou problemas."></textarea>
+                </div>
+
+                <button type="button" class="btn-confirm" onclick="confirmReturn('${id}', '${lateStatus}')">Confirmar Recebimento e Encerrar Empréstimo</button>
+                
+                <div id="error-message" class="error-message"></div>
+                <div id="success-message" class="success-message"></div>
+            `;
+
+            detailView.innerHTML = content;
+            detailView.style.display = 'block';
+            window.scrollTo(0, detailView.offsetTop);
+        }
+
+        function confirmReturn(id, lateStatus) {
+            const errorDiv = document.getElementById('error-message');
+            const successDiv = document.getElementById('success-message');
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+
+            if (Math.random() < 0.2) {
+                errorDiv.innerText = "Não foi possível registrar a devolução. Tente novamente.";
+                errorDiv.style.display = 'block';
+                return; 
+            }
+
+            
+            let message = "Devolução registrada com sucesso."; 
+            let finalStatus = "Encerrado";
+
+            if (lateStatus === 'late') {
+                finalStatus = "Encerrado (com Atraso)"; 
+                message += " O registro foi encerrado com a observação de **Atraso**.";
+            }
+
+            successDiv.innerHTML = `
+                ${message} 
+                <br>Status do Equipamento: **Disponível**
+                <br>Status do Empréstimo: **${finalStatus}**
+                <br>(Notificação enviada ao Solicitante.)
+            `;
+            successDiv.style.display = 'block';
+
+            document.querySelector('#detail-view .btn-confirm').disabled = true;
+        }
+    </script>
+</body>
+</html>

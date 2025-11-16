@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Empréstimo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Solicitar Empréstimo de Equipamento</h1>
+        <form id="loanForm">
+            <div class="form-group pre-filled">
+                <label for="equipment-name">Equipamento Selecionado:</label>
+                <input type="text" name="equipment-name" id="equipment-name" value="Projetor Multimídia X15" readonly>
+            </div>
+
+            <hr>
+
+            <h2>Detalhes do Empréstimo</h2>
+            <div class="form-group">
+                <label for="start-date">Data de Início (Início do Período): <span class="required">*</span></label>
+                <input type="date" id="start-date" name="start-date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="end-date">Data de Fim (Fim do Período): <span class="required">*</span></label>
+                <input type="date" name="end-date" id="end-date" required>
+            </div>
+
+            <div id="period-error" class="error-message"></div>
+
+            <div class="form-group">
+                <label for="purpose">Finalidade do Empréstimo: <span class="required">*</span></label>
+                <textarea name="purpose" id="purpose" rows="4" placeholder="Descreva brevemente a finalidade (ex: Aula de laboratório, Apresentação de projeto)" required></textarea>
+            </div>
+
+            <div id="required-error" class="error-message"></div>
+
+            <button type="submit" class="submit-button">Confirmar Solicitação</button>
+        </form>
+    </div>
+</body>
+</html>

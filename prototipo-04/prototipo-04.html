@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Equipamento</title>
+    <link rel="stylesheet" href="styles_uc004.css"> </head>
+<body>
+    <div class="container">
+        <h1>Cadastrar Novo Equipamento 💾</h1>
+        <p>Preencha os dados do novo item a ser incluído no catálogo.</p>
+        
+        <form id="registerForm">
+            <div id="success-message" class="success-message" style="display:none;"></div>
+            <div id="error-message" class="error-message" style="display:none;"></div>
+            
+            <div class="form-group">
+                <label for="patrimonio">Número de Patrimônio: <span class="required">*</span></label>
+                <input type="text" id="patrimonio" name="patrimonio" placeholder="Ex: 1234567" required>
+                <div class="field-error" id="patrimonio-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Nome: <span class="required">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Ex: Projetor Multimídia" required>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Categoria: <span class="required">*</span></label>
+                <select id="category" name="category" required>
+                    <option value="">Selecione a Categoria</option>
+                    <option value="projetor">Projetor</option>
+                    <option value="notebook">Notebook</option>
+                    <option value="camera">Câmera</option>
+                </select>
+            </div>
+
+            <div class="form-group half-width">
+                <label for="brand">Marca: <span class="required">*</span></label>
+                <input type="text" id="brand" name="brand" placeholder="Ex: Canon" required>
+            </div>
+
+            <div class="form-group half-width">
+                <label for="model">Modelo: <span class="required">*</span></label>
+                <input type="text" id="model" name="model" placeholder="Ex: X15" required>
+            </div>
+
+            <div class="form-group">
+                <label for="state">Estado (Status Inicial): <span class="required">*</span></label>
+                <select id="state" name="state" required>
+                    <option value="disponivel" selected>Disponível</option>
+                    <option value="manutencao">Manutenção</option>
+                    <option value="desativado">Desativado</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="observations">Observações (Opcional):</label>
+                <textarea id="observations" name="observations" rows="4" placeholder="Detalhes adicionais sobre o equipamento ou seu estado."></textarea>
+            </div>
+
+            <button type="submit" class="submit-button">Confirmar Cadastro</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const patrimonio = document.getElementById('patrimonio').value.trim();
+            const successDiv = document.getElementById('success-message');
+            const errorDiv = document.getElementById('error-message');
+            const patrimonioError = document.getElementById('patrimonio-error');
+
+            successDiv.style.display = 'none';
+            errorDiv.style.display = 'none';
+            patrimonioError.textContent = '';
+            document.getElementById('patrimonio').classList.remove('input-error');
+
+            if (!this.checkValidity()) {
+                errorDiv.innerText = "Preencha todos os campos obrigatórios antes de continuar.";
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            if (patrimonio === '9999999') {
+                errorDiv.innerText = "Equipamento já cadastrado no sistema."; // 
+                errorDiv.style.display = 'block';
+                document.getElementById('patrimonio').classList.add('input-error');
+                return; 
+            }
+
+            if (/[a-zA-Z]/.test(patrimonio)) {
+                patrimonioError.innerText = "Formato incorreto do número de patrimônio. Apenas números são permitidos.";
+                document.getElementById('patrimonio').classList.add('input-error');
+                return;
+            }
+
+            successDiv.innerText = "Equipamento cadastrado com sucesso. Status inicial: Disponível.";
+            successDiv.style.display = 'block';
+
+            this.reset();
+        });
+    </script>
+</body>
+</html>

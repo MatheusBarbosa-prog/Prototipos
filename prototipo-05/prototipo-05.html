@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Prorrogação</title>
+    <link rel="stylesheet" href="styles_uc005.css"> </head>
+<body>
+    <div class="container">
+        <h1>Solicitar Prorrogação de Prazo 🗓️</h1>
+
+        <h2>Seus Empréstimos Ativos</h2>
+
+        <div class="loan-list">
+
+            <div class="card active-loan" onclick="showForm('loan-501', '2025-11-20', '2025-11-15')">
+                <span class="status-tag active">Ativo</span>
+                <p><strong>Equipamento:</strong> Projetor Multimídia X15</p>
+                <p><strong>Devolução Prevista:</strong> 2025-11-20</p>
+                <button>Solicitar Prorrogação ➡️</button>
+            </div>
+
+            <div class="card active-loan late-loan">
+                <span class="status-tag late">Vencido</span>
+                <p><strong>Equipamento:</strong> Notebook Dell i7</p>
+                <p><strong>Devolução Prevista:</strong> 2025-11-01</p>
+                <button onclick="showError('late-request')">Solicitar Prorrogação 🚫</button>
+            </div>
+
+        </div>
+        
+        <hr>
+        
+        <div id="form-view" style="display: none;">
+            </div>
+
+    </div>
+
+    <script>
+        const initialLoanDays = 5; 
+        const maxLoanDays = 8;
+
+        function showForm(id, currentEndDate, startDate) {
+            const formView = document.getElementById('form-view');
+            formView.style.display = 'block';
+
+            let content = `
+                <h2>Solicitar Prorrogação para Projetor Multimídia X15</h2>
+                <div class="detail-info">
+                    <p><strong>Data de Início do Empréstimo:</strong> ${startDate}</p>
+                    <p><strong>Data de Devolução Atual:</strong> <span class="highlight">${currentEndDate}</span></p>
+                    <p><strong>Duração Atual:</strong> ${initialLoanDays} dias</p>
+                </div>
+
+                <h3>Novo Prazo Desejado</h3>
+                <form id="prorogationForm">
+                    <div class="form-group">
+                        <label for="new-end-date">Nova Data de Devolução Pretendida: <span class="required">*</span></label>
+                        <input type="date" id="new-end-date" name="new-end-date" min="${currentEndDate}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motive">Motivo da Prorrogação: <span class="required">*</span></label>
+                        <textarea id="motive" name="motive" rows="4" placeholder="Descreva o motivo pelo qual você precisa de mais tempo." required></textarea>
+                    </div>
+                    
+                    <div id="feedback-message" class="message-box"></div>
+
+                    <button type="button" class="btn-confirm" onclick="confirmProrogation('${id}', '${startDate}')">Confirmar Prorrogação</button>
+                </form>
+            `;
+
+            formView.innerHTML = content;
+            window.scrollTo(0, formView.offsetTop);
+        }
+        
+        function showError(type) {
+            const errorContainer = document.getElementById('feedback-message');
+            const formView = document.getElementById('form-view');
+
+            formView.innerHTML = '';
+            formView.style.display = 'block';
+            formView.classList.add('error-container');
+
+            if (type === 'late-request') {
+                formView.innerHTML = `
+                    <div class="error-message">
+                        <h3>Solicitação Não Permitida</h3>
+                        <p>Não é possível solicitar prorrogação após o prazo de devolução.</p>
+                        <p class="guidance">Por favor, devolva o equipamento Notebook Dell i7 imediatamente antes de realizar qualquer nova solicitação.</p>
+                        <button onclick="window.location.reload()" class="btn-go-back">Voltar à Lista</button>
+                    </div>
+                `;
+            }
+        }
+
+        function confirmProrogation(id, startDateStr) {
+            const newEndDateStr = document.getElementById('new-end-date').value;
+            const motive = document.getElementById('motive').value.trim();
+            const feedbackBox = document.getElementById('feedback-message');
+            feedbackBox.style.display = 'none';
+            feedbackBox.className = 'message-box';
+
+            if (!newEndDateStr || !motive) {
+                feedbackBox.classList.add('error-message');
+                feedbackBox.innerHTML = "Preencha a nova data de devolução e o motivo da prorrogação.";
+                feedbackBox.style.display = 'block';
+                return;
+            }
+
+            const startDate = new Date(startDateStr);
+            const newEndDate = new Date(newEndDateStr);
+            const totalDays = (newEndDate - startDate) / (1000 * 60 * 60 * 24) + 1;
+
+            if (totalDays > maxLoanDays) {
+                feedbackBox.classList.add('error-message');
+                feedbackBox.innerHTML = `O período máximo de empréstimo é de 8 dias corridos. A nova data de devolução solicitada resulta em ${totalDays} dias. Por favor, ajuste a data.`;
+                feedbackBox.style.display = 'block';
+                return;
+            }
+
+            if (Math.random() < 0.2) {
+                feedbackBox.classList.add('error-message');
+                feedbackBox.innerHTML = "Não foi possível registrar o pedido de prorrogação. Tente novamente.";
+                feedbackBox.style.display = 'block';
+                return; 
+            }
+
+            feedbackBox.classList.add('success-message');
+            feedbackBox.innerHTML = `
+                ✅ Pedido de prorrogação registrado com sucesso!
+                <br>Status: **Pendente de Aprovação** 
+                <br>O Gestor será notificado para análise.
+            `;
+            feedbackBox.style.display = 'block';
+            document.querySelector('.btn-confirm').disabled = true;
+        }
+    </script>
+</body>
+</html>
